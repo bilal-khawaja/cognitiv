@@ -1,0 +1,44 @@
+/*
+ * Optional graphite look for the hero: greyed colours plus film grain.
+ * To revert, remove the "graphite" class in sections/Hero.jsx.
+ * To delete it fully, also remove this file and its @import in index.css.
+ *
+ * Grain is a small tiled SVG in the background, not a CSS filter, so it
+ * does not affect the text or the hero visual.
+ */
+.hero-bg.graphite {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  background:
+    var(--grain),
+    radial-gradient(
+      107% 100% at 50% 0%,
+      #f3f1f2 60%,
+      #edeaec 68%,
+      #e2dfe1 73%,
+      #c3c0c3 78%,
+      #8f8c8f 83%,
+      #5a575a 88%,
+      #646164 90%,
+      #767376 93%,
+      #878386 97%,
+      #8f8b8e 100%
+    );
+}
+
+.dark .hero-bg.graphite {
+  background:
+    var(--grain),
+    radial-gradient(
+      107% 100% at 50% 0%,
+      #000000 60%,
+      #02050a 68%,
+      #07111f 74%,
+      #0e2440 80%,
+      #1b4573 86%,
+      #2c6aab 92%,
+      #4379b4 97%,
+      #628fc1 103%,
+      #7fa2cc 109%,
+      #8dadd2 114%
+    );
+}

@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "./graphite.css";
+/*
+ * HeroUI, for its Button only. The full "@heroui/styles" import would also
+ * restyle the page and replace the dark: rule below.
+ */
+@import "@heroui/styles/components/button.css" layer(components);
+
+/* The four helpers button.css expects from HeroUI's theme. */
+@utility no-highlight {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@utility status-focused {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@utility status-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@utility status-pending {
+  pointer-events: none;
+}
+
+/* Selawik is Microsoft's open-source stand-in for Segoe UI (OFL license, in the
+   fonts folder). Semibold also covers weight 500, as Segoe UI does on Windows. */
+@font-face {
+  font-family: "Selawik";
+  src: url("./assets/fonts/selawik/selawik-light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Selawik";
+  src: url("./assets/fonts/selawik/selawik-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Selawik";
+  src: url("./assets/fonts/selawik/selawik-semibold.woff2") format("woff2");
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Selawik";
+  src: url("./assets/fonts/selawik/selawik-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* dark: utilities follow the .dark class on <html>, not only the OS setting. */
+/*
+ * off-white is the site's only white, also baked into the white logo images in
+ * assets/. beige is the light-mode hero and footer, also set in
+ * ribbon-field/createRibbonField.js.
+ */
+@theme {
+  --color-off-white: #f4f6f9;
+  --color-beige: #f3ecdc;
+  /* The site's font: Selawik, served from here so every device looks the same.
+     The rest only show while it loads, or for characters it doesn't have. */
+  --font-sans: "Selawik", "Segoe UI", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+/* The colors HeroUI's theme would supply: its default blue. Set on the button
+   alone, so they can't clash with anything else. */
+.button {
+  --accent: oklch(0.6204 0.195 253.83);
+  --accent-hover: color-mix(in oklab, var(--accent) 90%, white 10%);
+  --accent-foreground: white;
+  --focus: var(--accent);
+  --cursor-interactive: pointer;
+  --ease-smooth: ease;
+}
+
+/* Colour used by shadcn components (scroll thumb). */
+:root {
+  --border: var(--color-slate-400);
+}
+
+:root.dark {
+  --border: var(--color-slate-600);
+}
+
+@theme inline {
+  --color-border: var(--border);
+}
+
+/*
+ * Shadow on section edges (hero, Our Work, footer): beige in light
+ * mode, black in dark. Many eased stops: with only a few, the
+ * eye sees a straight line where the fade starts or changes pace.
+ */
+.edge-fade {
+  --fade: var(--color-beige);
+  background: linear-gradient(
+    to top,
+    var(--fade) 0%,
+    color-mix(in srgb, var(--fade) 90%, transparent) 8%,
+    color-mix(in srgb, var(--fade) 74%, transparent) 17%,
+    color-mix(in srgb, var(--fade) 56%, transparent) 27%,
+    color-mix(in srgb, var(--fade) 39%, transparent) 38%,
+    color-mix(in srgb, var(--fade) 25%, transparent) 49%,
+    color-mix(in srgb, var(--fade) 14%, transparent) 61%,
+    color-mix(in srgb, var(--fade) 7%, transparent) 73%,
+    color-mix(in srgb, var(--fade) 2%, transparent) 86%,
+    transparent 100%
+  );
+}
+
+.dark .edge-fade {
+  --fade: #000000;
+}
+
+/*
+ * The lighter version, for the hero and footer. Same height, and still solid at
+ * the very edge so there's no line where sections meet, but it clears sooner.
+ */
+.edge-fade-soft {
+  background: linear-gradient(
+    to top,
+    var(--fade) 0%,
+    color-mix(in srgb, var(--fade) 68%, transparent) 8%,
+    color-mix(in srgb, var(--fade) 49%, transparent) 17%,
+    color-mix(in srgb, var(--fade) 34%, transparent) 27%,
+    color-mix(in srgb, var(--fade) 22%, transparent) 38%,
+    color-mix(in srgb, var(--fade) 13%, transparent) 49%,
+    color-mix(in srgb, var(--fade) 7%, transparent) 61%,
+    color-mix(in srgb, var(--fade) 3%, transparent) 73%,
+    color-mix(in srgb, var(--fade) 1%, transparent) 86%,
+    transparent 100%
+  );
+}
+
+/*
+ * A stronger fade for the ends of Our Work in dark mode, where the backdrop is
+ * bright: solid black at the very edge before it starts to clear.
+ */
+.dark .edge-fade-deep {
+  background: linear-gradient(
+    to top,
+    #000 0%,
+    #000 14%,
+    rgb(0 0 0 / 0.94) 23%,
+    rgb(0 0 0 / 0.8) 34%,
+    rgb(0 0 0 / 0.62) 46%,
+    rgb(0 0 0 / 0.42) 59%,
+    rgb(0 0 0 / 0.23) 72%,
+    rgb(0 0 0 / 0.09) 85%,
+    transparent 100%
+  );
+}
+
+/*
+ * Hero backdrop: a bowl-shaped arc centred on the top edge.
+ * Extra stops keep the band soft. No grain layer.
+ */
+.hero-bg {
+  background: radial-gradient(
+    107% 100% at 50% 0%,
+    #ffffff 60%,
+    #fbf9ff 68%,
+    #f0eaff 73%,
+    #d6c6fb 78%,
+    #a584ee 83%,
+    #7443d6 88%,
+    #7c4ddb 90%,
+    #976ee6 93%,
+    #b292f0 97%,
+    #bfa3f4 100%
+  );
+}
+
+.dark .hero-bg {
+  background: radial-gradient(
+    107% 100% at 50% 0%,
+    #000000 60%,
+    #00040d 68%,
+    #000f2a 73%,
+    #002661 78%,
+    #0049ab 83%,
+    #0070ff 88%,
+    #3d93ff 91%,
+    #80b7ff 94%,
+    #b3d3ff 97%,
+    #cce1ff 100%
+  );
+}
+
+/* Faint dot grid behind the project folders. */
+.work-dots {
+  --dot: rgb(0 0 0 / 0.08);
+  background-image: radial-gradient(circle, var(--dot) 0 1px, transparent 1.4px);
+  background-size: 20px 13px;
+  background-position: -6px -1px;
+}
+
+.dark .work-dots {
+  --dot: rgb(255 255 255 / 0.07);
+}
