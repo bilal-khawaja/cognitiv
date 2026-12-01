@@ -10,7 +10,7 @@ const WorkGlassShader = lazy(() => import('./WorkGlassShader'))
 // Fills the section with one screen-sized picture that stays in place while the
 // content scrolls over it. Stretching one over the whole tall section would be
 // several times more to draw.
-function WorkBackdrop() {
+function WorkBackdrop({ dark }) {
   const ref = useRef(null)
   const inView = useInView(ref)
   const pageVisible = usePageVisible()
@@ -25,7 +25,7 @@ function WorkBackdrop() {
           <ErrorBoundary fallback={null}>
             <Suspense fallback={null}>
               {/* Holds still when nobody can see it. */}
-              <WorkGlassShader active={inView && pageVisible && !reducedMotion} />
+              <WorkGlassShader dark={dark} active={inView && pageVisible && !reducedMotion} />
             </Suspense>
           </ErrorBoundary>
         )}

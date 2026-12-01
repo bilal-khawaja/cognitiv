@@ -51,7 +51,7 @@ function place(d, half, distance) {
 // both directions. The ring's position is one number, counted in phones, and
 // every phone is placed from it in the same frame. We don't use native
 // scrolling, because the effect would trail a frame behind it and judder.
-function PhoneShowcase({ title, projects }) {
+function PhoneShowcase({ title, bigTitle, projects }) {
   const stage = useRef(null)
   const position = useRef(0) // where the ring is now
   const target = useRef(0) // the phone it is heading to
@@ -324,7 +324,15 @@ function PhoneShowcase({ title, projects }) {
     // --phone is the width of one phone. It also follows the screen height, so
     // the whole row fits on screen.
     <div className="@container w-full [--phone:min(300px,60vw,32svh)]">
-      <h3 className="text-center text-3xl font-bold">{title}</h3>
+      <h3
+        className={cn(
+          'text-center font-bold',
+          // Huge, broken only where bigTitle says, and fading toward the bottom.
+          bigTitle ? 'mask-b-from-45% mask-b-to-120% text-[min(180px,12.5vw)] leading-tight tracking-[-0.04em] whitespace-nowrap' : 'text-3xl',
+        )}
+      >
+        {bigTitle ? bigTitle.map((line) => <span key={line} className="block">{line} </span>) : title}
+      </h3>
 
       {/* All the phones share one grid cell, and paint() spreads them out. The
           padding leaves room for their shadows. Up and down swipes are left to

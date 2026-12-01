@@ -1,11 +1,13 @@
 // One phone row per category, one phone per project. A project has either a
 // `video` (with a `poster` image, shown before it plays) or `colors` for a
 // placeholder screen. Videos live in public/work/. `vertical` and `sound` are
-// explained in components/work/ProjectVideo.jsx.
+// explained in components/work/ProjectVideo.jsx. `bigTitle` makes a row's title
+// huge, broken into those lines.
 export const work = [
   {
     id: 'ui-ux',
     title: 'UI/UX Designs',
+    bigTitle: ['UI/UX Designs'],
     projects: [
       { id: 'boomerang', title: 'Boomerang', video: '/work/ui-ux/boomerang.mp4', poster: '/work/ui-ux/boomerang.jpg' },
       { id: 'sample-fitness', title: 'Sample Fitness', video: '/work/ui-ux/sample-fitness.mp4', poster: '/work/ui-ux/sample-fitness.jpg' },
@@ -14,7 +16,8 @@ export const work = [
   },
   {
     id: 'marketing',
-    title: 'Marketing',
+    title: 'Marketing & PR',
+    bigTitle: ['Marketing & PR'],
     projects: [
       {
         id: 'ozairjk-testimonial',

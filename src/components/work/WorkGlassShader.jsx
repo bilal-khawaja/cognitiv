@@ -1,5 +1,5 @@
-// The animated picture behind Our Work in dark mode: Paper's GrainGradient seen
-// through fluted glass, drawn in one pass by flutedGrainShader.
+// The animated picture behind Our Work: Paper's GrainGradient seen through
+// fluted glass, drawn in one pass by flutedGrainShader.
 import {
   getShaderColorFromString as color,
   getShaderNoiseTexture,
@@ -11,34 +11,51 @@ import {
 import { ShaderMount } from '@paper-design/shaders-react'
 import { flutedGrainFragmentShader } from '@/components/hero/flutedGrainShader'
 
+// What differs between the themes.
+const themes = {
+  dark: {
+    colors: ['#5a4fcf', '#6f9f9f'],
+    colorBack: '#000000',
+    noise: 0.15, // grain
+    intensity: 0.5,
+    grainAmount: 0.55, // the speckle from `intensity`, where 1 is full strength
+    size: 0.64, // how wide the flutes are (higher is wider)
+    distortion: 0.7, // how much they bend the colors
+    shadows: 0.38, // the dark side of each flute
+    highlights: 0.22, // the shine on each flute
+  },
+  light: {
+    colors: ['#cdc4ed', '#bad8d3'],
+    colorBack: '#f3eddd',
+    noise: 0.13,
+    grainAmount: 1,
+    intensity: 0.51,
+    size: 0.5,
+    distortion: 0.5,
+    shadows: 0.25,
+    highlights: 0.1,
+  },
+}
+
 const gradient = {
-  colors: ['#5a4fcf', '#6f9f9f'],
-  colorBack: '#000000',
   softness: 0.5,
-  intensity: 0.5,
-  noise: 0.15, // grain
-  grainAmount: 0.55, // the speckle from `intensity`, where 1 is full strength
   speed: 1,
 }
 
 const glass = {
-  size: 0.64, // how wide the flutes are (higher is wider)
-  distortion: 0.7, // how much they bend the colors
-  shadows: 0.38, // the dark side of each flute
-  highlights: 0.22, // the shine on each flute
   edges: 0.25, // extra bending toward the picture's edges
   grain: 0, // noise on the glass itself, apart from the gradient's grain
 }
 
-const uniforms = {
+const buildUniforms = (theme) => ({
   // Gradient. u_shape exists in both shaders, so the gradient's is renamed.
-  u_colors: gradient.colors.map(color),
-  u_colorsCount: gradient.colors.length,
-  u_colorBack: color(gradient.colorBack),
+  u_colors: theme.colors.map(color),
+  u_colorsCount: theme.colors.length,
+  u_colorBack: color(theme.colorBack),
   u_softness: gradient.softness,
-  u_intensity: gradient.intensity,
-  u_noise: gradient.noise,
-  u_grainAmount: gradient.grainAmount,
+  u_intensity: theme.intensity,
+  u_noise: theme.noise,
+  u_grainAmount: theme.grainAmount,
   u_gradientShape: GrainGradientShapes.corners,
   u_noiseTexture: getShaderNoiseTexture(),
   u_scale: 1,
@@ -54,13 +71,13 @@ const uniforms = {
   u_glassColorBack: color('#00000000'),
   u_colorShadow: color('#000000'),
   u_colorHighlight: color('#ffffff'),
-  u_size: glass.size,
-  u_shadows: glass.shadows,
-  u_highlights: glass.highlights,
+  u_size: theme.size,
+  u_shadows: theme.shadows,
+  u_highlights: theme.highlights,
   u_shape: GlassGridShapes.lines,
   u_angle: 0,
   u_distortionShape: GlassDistortionShapes.prism,
-  u_distortion: glass.distortion,
+  u_distortion: theme.distortion,
   u_shift: 0,
   u_stretch: 0,
   u_blur: 0,
@@ -71,7 +88,10 @@ const uniforms = {
   u_marginBottom: 0,
   u_grainMixer: 0,
   u_grainOverlay: glass.grain,
-}
+})
+
+// Built once, so switching themes is all that ever changes them.
+const uniforms = { dark: buildUniforms(themes.dark), light: buildUniforms(themes.light) }
 
 // A soft picture doesn't need full resolution, and the videos and phones need
 // the graphics chip too.
@@ -80,13 +100,13 @@ const MAX_PIXELS = 1280 * 800
 // Where the animation starts, and the still picture with reduced motion.
 const START_FRAME = 4500
 
-function WorkGlassShader({ active }) {
+function WorkGlassShader({ active, dark }) {
   return (
     <ShaderMount
       width="100%"
       height="100%"
       fragmentShader={flutedGrainFragmentShader}
-      uniforms={uniforms}
+      uniforms={dark ? uniforms.dark : uniforms.light}
       speed={active ? gradient.speed : 0}
       frame={START_FRAME}
       minPixelRatio={1}

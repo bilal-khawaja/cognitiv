@@ -1,59 +1,22 @@
 @import "tailwindcss";
 @import "./graphite.css";
 /*
- * HeroUI, for its Button only. The full "@heroui/styles" import would also
- * restyle the page and replace the dark: rule below.
+ * HeroUI, for its Button and form fields only. The full "@heroui/styles" import
+ * would also restyle the page and replace the dark: rule below. These are the
+ * theme's colors, its helper classes, and one file per component.
  */
+@import "@heroui/styles/themes/shared/theme.css";
+@import "@heroui/styles/themes/default/variables.css" layer(theme);
+@import "@heroui/styles/utilities";
 @import "@heroui/styles/components/button.css" layer(components);
-
-/* The four helpers button.css expects from HeroUI's theme. */
-@utility no-highlight {
-  -webkit-tap-highlight-color: transparent;
-}
-
-@utility status-focused {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-@utility status-disabled {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-@utility status-pending {
-  pointer-events: none;
-}
-
-/* Selawik is Microsoft's open-source stand-in for Segoe UI (OFL license, in the
-   fonts folder). Semibold also covers weight 500, as Segoe UI does on Windows. */
-@font-face {
-  font-family: "Selawik";
-  src: url("./assets/fonts/selawik/selawik-light.woff2") format("woff2");
-  font-weight: 300;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Selawik";
-  src: url("./assets/fonts/selawik/selawik-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Selawik";
-  src: url("./assets/fonts/selawik/selawik-semibold.woff2") format("woff2");
-  font-weight: 500 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Selawik";
-  src: url("./assets/fonts/selawik/selawik-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
+@import "@heroui/styles/components/surface.css" layer(components);
+@import "@heroui/styles/components/fieldset.css" layer(components);
+@import "@heroui/styles/components/textfield.css" layer(components);
+@import "@heroui/styles/components/label.css" layer(components);
+@import "@heroui/styles/components/input.css" layer(components);
+@import "@heroui/styles/components/textarea.css" layer(components);
+@import "@heroui/styles/components/description.css" layer(components);
+@import "@heroui/styles/components/field-error.css" layer(components);
 
 /* dark: utilities follow the .dark class on <html>, not only the OS setting. */
 /*
@@ -64,10 +27,12 @@
 @theme {
   --color-off-white: #f4f6f9;
   --color-beige: #f3ecdc;
-  /* The site's font: Selawik, served from here so every device looks the same.
-     The rest only show while it loads, or for characters it doesn't have. */
-  --font-sans: "Selawik", "Segoe UI", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+  /* The site's fonts, loaded from Google Fonts in index.html. The rest only
+     show while they load, or for characters they don't have. font-pixel is the
+     pixel-style display font. */
+  --font-sans: "Inter", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
     "Noto Color Emoji";
+  --font-pixel: "Pixelify Sans", var(--font-sans);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -80,15 +45,29 @@
   color-scheme: dark;
 }
 
-/* The colors HeroUI's theme would supply: its default blue. Set on the button
-   alone, so they can't clash with anything else. */
-.button {
-  --accent: oklch(0.6204 0.195 253.83);
-  --accent-hover: color-mix(in oklab, var(--accent) 90%, white 10%);
-  --accent-foreground: white;
+/* The contact form's button and focus outline: black in light mode, and in dark
+   mode the teal from the Our Work backdrop. In place of the theme's blue. */
+.contact-card {
+  --accent: #000000;
+  --accent-hover: #2b2b2b;
+  --accent-foreground: #ffffff;
   --focus: var(--accent);
-  --cursor-interactive: pointer;
-  --ease-smooth: ease;
+}
+
+.dark .contact-card {
+  --accent: #6f9f9f;
+  --accent-hover: #82b0b0;
+  --accent-foreground: #000000;
+}
+
+/* The contact form's card in light mode: warm tones that sit well on the beige,
+   in place of the theme's white and gray. */
+:root:not(.dark) .contact-card {
+  --surface: #faf6ea;
+  --default: #efe7d4;
+  --default-hover: #e9dfc8;
+  border: 1px solid #e4d8bd;
+  box-shadow: 0 20px 50px -24px rgb(92 71 30 / 0.28);
 }
 
 /* Colour used by shadcn components (scroll thumb). */

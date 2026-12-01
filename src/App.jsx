@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import WorkSurface from '@/components/work/WorkSurface'
+import Contact from './sections/Contact'
 import Footer from './sections/Footer'
 import Hero from './sections/Hero'
 import OurWork from './sections/OurWork'
@@ -17,7 +19,10 @@ function App() {
     <ScrollArea viewportRef={viewportRef} className="h-dvh">
       <main>
         <Hero />
-        <OurWork />
+        <WorkSurface>
+          <OurWork />
+          <Contact />
+        </WorkSurface>
         <Footer />
       </main>
     </ScrollArea>
