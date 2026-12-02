@@ -1,5 +1,6 @@
 // The animated picture behind Our Work: Paper's GrainGradient seen through
 // fluted glass, drawn in one pass by flutedGrainShader.
+import { useEffect, useState } from 'react'
 import {
   getShaderColorFromString as color,
   getShaderNoiseTexture,
@@ -100,13 +101,39 @@ const MAX_PIXELS = 1280 * 800
 // Where the animation starts, and the still picture with reduced motion.
 const START_FRAME = 4500
 
+// Flute width follows the front phone's width, so the glass looks the same at
+// any screen size. Mirrors --phone in PhoneShowcase.
+function useFluteSize(base) {
+  const measure = () => {
+    const { innerWidth: w, innerHeight: h } = window
+    const phone = Math.min(300, Math.max(96, Math.min(w * 0.3, h * 0.32)))
+    const flute = Math.min(24, Math.max(11, phone / 13.5))
+    const count = w / flute
+    // count = mix(200, 5, u_size)
+    return Math.min(1, Math.max(0, (200 - count) / 195)) || base
+  }
+  const [size, setSize] = useState(measure)
+  useEffect(() => {
+    const update = () => setSize(measure())
+    window.addEventListener('resize', update)
+    window.addEventListener('orientationchange', update)
+    return () => {
+      window.removeEventListener('resize', update)
+      window.removeEventListener('orientationchange', update)
+    }
+  }, [])
+  return size
+}
+
 function WorkGlassShader({ active, dark }) {
+  const fluteSize = useFluteSize(0.64)
+  const theme = dark ? uniforms.dark : uniforms.light
   return (
     <ShaderMount
       width="100%"
       height="100%"
       fragmentShader={flutedGrainFragmentShader}
-      uniforms={dark ? uniforms.dark : uniforms.light}
+      uniforms={{ ...theme, u_size: fluteSize }}
       speed={active ? gradient.speed : 0}
       frame={START_FRAME}
       minPixelRatio={1}

@@ -12,9 +12,9 @@ function Footer() {
       <Section aria-label="Footer" className="justify-end! pb-20! bg-beige text-slate-900 dark:bg-black dark:text-off-white">
         <HeroVisualSlot />
         {/* Flipped, so the shadow starts at the top edge. */}
-        <div aria-hidden="true" className="edge-fade edge-fade-soft pointer-events-none absolute inset-x-0 h-56 top-0 rotate-180" />
+        <div aria-hidden="true" className="edge-fade edge-fade-soft pointer-events-none absolute inset-x-0 h-[min(14rem,31svh)] top-0 rotate-180" />
         {/* The bottom one reaches higher, behind the text. */}
-        <div aria-hidden="true" className="edge-fade edge-fade-soft pointer-events-none absolute inset-x-0 bottom-0 h-72" />
+        <div aria-hidden="true" className="edge-fade edge-fade-soft pointer-events-none absolute inset-x-0 bottom-0 h-[min(18rem,40svh)]" />
         <div className="relative z-10 flex flex-col items-center text-center">
           <p className="flex items-center gap-2 text-lg font-semibold">
             <img src={logoBlack} alt="" width="456" height="435" className="h-5 w-auto dark:hidden" />

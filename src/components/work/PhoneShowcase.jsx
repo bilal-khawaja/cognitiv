@@ -7,8 +7,9 @@ import ProjectVideo from './ProjectVideo'
 // The ring the phones seem to ride on.
 const TURN = 35 // degrees between one phone and the next
 const SPREAD = 0.9 // sideways distance to a neighbor, compared with a flat row
-const PERSPECTIVE = 1200 // px
-const BACK_DEPTH = 650 // px away, for the phone at the very back
+// Depth scales with the phone's width, so the ring looks the same at any size.
+const PERSPECTIVE = 5.2 // phone widths
+const BACK_DEPTH = 2.8 // phone widths away, for the phone at the very back
 const MIN_SLOTS = 3 // one in front and one on each side
 
 // How a swipe feels.
@@ -27,7 +28,9 @@ const modulo = (value, size) => ((value % size) + size) % size
 // front, 1 the neighbor on the right. From a neighbor's place onward it swings
 // round the back, to the middle at `half` (half the ring), where it crosses to
 // the other side unseen.
-function place(d, half, distance) {
+function place(d, half, distance, phone) {
+  const perspective = PERSPECTIVE * phone
+  const backDepth = BACK_DEPTH * phone
   const side = Math.sign(d)
   const away = Math.abs(d)
   const near = Math.min(away, 1)
@@ -35,12 +38,12 @@ function place(d, half, distance) {
 
   const turn = (TURN * Math.PI) / 180
   const reach = (distance * SPREAD) / Math.sin(turn)
-  const depthBeside = (1 - Math.cos(turn)) * PERSPECTIVE
-  const depthHere = (1 - Math.cos(near * turn)) * PERSPECTIVE
+  const depthBeside = (1 - Math.cos(turn)) * perspective
+  const depthHere = (1 - Math.cos(near * turn)) * perspective
 
   return {
     x: side * reach * Math.sin(near * turn) * Math.cos((back * Math.PI) / 2),
-    z: -(depthHere + back * (BACK_DEPTH - depthBeside)),
+    z: -(depthHere + back * (backDepth - depthBeside)),
     degrees: side * near * TURN * (1 - back),
     // Neighbors fade toward the page color, and the back of the ring more.
     fade: near * 0.4 + back * 0.25,
@@ -74,18 +77,25 @@ function PhoneShowcase({ title, bigTitle, projects }) {
   const slots = Array.from({ length: rounds }, (_, round) => projects.map((project) => ({ ...project, round }))).flat()
   const total = slots.length
 
-  // Distance from one phone to the next, in px.
-  const step = () => stage.current.firstElementChild.offsetWidth + (window.matchMedia('(min-width: 640px)').matches ? 96 : 32)
+  // Distance from one phone to the next, in px: 1.15 phone widths on mobile,
+  // rising smoothly to 1.42 from 1024px wide.
+  const step = () => {
+    const phone = stage.current.firstElementChild.offsetWidth
+    const t = Math.min(1, Math.max(0, (window.innerWidth - 390) / (1024 - 390)))
+    return phone * (1.15 + 0.27 * t)
+  }
 
   // Moves the phones straight through the DOM, so React doesn't render on
   // every frame.
   const paint = () => {
     const distance = step()
+    const phoneWidth = stage.current.firstElementChild.offsetWidth
+    const perspective = PERSPECTIVE * phoneWidth
     Array.from(stage.current.children).forEach((phone, i) => {
       // In phones: 0 is the front, 1 is the neighbor on the right.
       const d = modulo(i - position.current + total / 2, total) - total / 2
-      const { x, z, degrees, fade } = place(d, total / 2, distance)
-      phone.style.transform = `translate3d(${x}px, 0, 0) perspective(${PERSPECTIVE}px) translateZ(${z}px) rotateY(${degrees}deg)`
+      const { x, z, degrees, fade } = place(d, total / 2, distance, phoneWidth)
+      phone.style.transform = `translate3d(${x}px, 0, 0) perspective(${perspective}px) translateZ(${z}px) rotateY(${degrees}deg)`
       phone.lastElementChild.style.opacity = fade
       // Nearer phones are drawn on top.
       phone.style.zIndex = Math.round(1000 + z)
@@ -323,12 +333,12 @@ function PhoneShowcase({ title, bigTitle, projects }) {
   return (
     // --phone is the width of one phone. It also follows the screen height, so
     // the whole row fits on screen.
-    <div className="@container w-full [--phone:min(300px,60vw,32svh)]">
+    <div className="@container w-full [--phone:clamp(96px,min(30vw,32svh),300px)]">
       <h3
         className={cn(
           'text-center font-bold',
           // Huge, broken only where bigTitle says, and fading toward the bottom.
-          bigTitle ? 'mask-b-from-45% mask-b-to-120% text-[min(180px,12.5vw)] leading-tight tracking-[-0.04em] whitespace-nowrap' : 'text-3xl',
+          bigTitle ? 'mask-b-from-45% mask-b-to-120% text-[min(180px,12.5vw)] leading-tight tracking-[-0.04em] whitespace-nowrap' : 'text-[clamp(22px,5vw,30px)]',
         )}
       >
         {bigTitle ? bigTitle.map((line) => <span key={line} className="block">{line} </span>) : title}
@@ -393,7 +403,7 @@ function PhoneShowcase({ title, bigTitle, projects }) {
         ))}
       </div>
 
-      <p aria-live="polite" className="text-center text-xl font-bold">
+      <p aria-live="polite" className="text-center text-[clamp(16px,4.2vw,20px)] font-bold break-words px-6">
         {slots[front].title}
       </p>
     </div>

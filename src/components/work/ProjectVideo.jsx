@@ -62,10 +62,10 @@ function ProjectVideo({ title, src, poster, playing, load, vertical, sound, soun
             variant="primary"
             aria-label={soundOn ? 'Mute' : 'Turn sound on'}
             onPress={onToggleSound}
-            className="size-[13cqw] shrink-0 rounded-full md:size-[13cqw]"
+            className="size-[max(20px,13cqw)] min-h-0 min-w-0 shrink-0 p-0 rounded-full after:absolute after:-inset-2 after:content-['']"
           >
             {/* The icon font sets its own size, so ours has to be inline. */}
-            <span aria-hidden="true" className="material-symbols-outlined text-white" style={{ fontSize: '7.5cqw' }}>
+            <span aria-hidden="true" className="material-symbols-outlined text-white" style={{ fontSize: 'max(13px, 7.5cqw)' }}>
               {soundOn ? 'volume_up' : 'volume_off'}
             </span>
           </Button>

@@ -47,17 +47,17 @@ function Contact() {
   }
 
   return (
-    <Section id="contact" aria-labelledby="contact-title" className="min-h-0! pt-12! pb-28! md:pt-20! md:pb-48!">
+    <Section id="contact" aria-labelledby="contact-title" className="min-h-0! pt-8! pb-16! md:pt-20! md:pb-48!">
       <div className="relative z-10 flex w-full max-w-2xl flex-col items-center">
-        <h2 id="contact-title" className="mask-b-from-45% mask-b-to-120% text-center text-[min(130px,13vw)] leading-tight font-bold tracking-[-0.04em] whitespace-nowrap">
+        <h2 id="contact-title" className="mask-b-from-45% mask-b-to-120% text-center text-[min(130px,11vw)] leading-tight font-bold tracking-[-0.04em] whitespace-nowrap">
           Let&rsquo;s Talk
         </h2>
-        <p className="mt-2 text-center text-lg">Tell us about your project.</p>
-        <Surface className="contact-card mt-10 w-full rounded-3xl p-6 sm:p-8">
+        <p className="mt-1 text-center text-base sm:mt-2 sm:text-lg">Tell us about your project.</p>
+        <Surface className="contact-card mt-5 w-full rounded-2xl p-4 sm:mt-10 sm:rounded-3xl sm:p-8">
           <Form onSubmit={handleSubmit} onReset={() => setStatus('idle')}>
             <Fieldset className="w-full">
-              <Fieldset.Legend className="w-full text-center text-lg">Enter your details</Fieldset.Legend>
-              <Fieldset.Group className="mt-8 grid gap-4 space-y-0! sm:grid-cols-2">
+              <Fieldset.Legend className="w-full text-center text-base sm:text-lg">Enter your details</Fieldset.Legend>
+              <Fieldset.Group className="mt-4 grid gap-2.5 space-y-0! sm:mt-8 sm:gap-4 sm:grid-cols-2">
                 <TextField isRequired name="name" autoComplete="name" maxLength={100} validate={atLeast(2, 'Name')}>
                   <Label>Name</Label>
                   <Input placeholder="John Doe" variant="secondary" />
@@ -98,7 +98,7 @@ function Contact() {
                 </TextField>
                 <TextField isRequired className="sm:col-span-2" name="message" maxLength={3000} validate={atLeast(10, 'Project details')}>
                   <Label>Project details</Label>
-                  <TextArea className="min-h-32 resize-y" placeholder="Tell us what you need..." variant="secondary" />
+                  <TextArea className="min-h-20 resize-y sm:min-h-32" placeholder="Tell us what you need..." variant="secondary" />
                   <Description>Minimum 10 characters</Description>
                   <FieldError />
                 </TextField>

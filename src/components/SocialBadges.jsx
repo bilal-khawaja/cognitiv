@@ -9,7 +9,7 @@ const icons = {
 }
 
 // Bare icon: no padding or background. "!" overrides the badge's small icon size.
-const chip = 'rounded-sm border-0 p-0 [&>svg]:size-5!'
+const chip = 'relative rounded-sm border-0 p-0 [&>svg]:size-5! after:absolute after:-inset-3 after:content-[""]'
 const linkHover = 'hover:opacity-70'
 
 function SocialBadges() {

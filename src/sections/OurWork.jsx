@@ -4,7 +4,7 @@ import { work } from '../data/work'
 
 function OurWork() {
   return (
-    <Section aria-labelledby="work-title" className="pt-28! pb-12! md:pt-48! md:pb-20!">
+    <Section aria-labelledby="work-title" className="pt-24! pb-10! md:pt-48! md:pb-20!">
       {/* Positioned, so the content stays above the shadows behind it. */}
       <div className="relative flex w-full max-w-6xl flex-col items-start">
         {/* Styled like the row titles below, a step smaller. */}
@@ -12,7 +12,7 @@ function OurWork() {
           Our Work
         </h2>
         {/* Reaches to the screen edges on mobile, so the next phone can peek in. */}
-        <div className="-mx-6 mt-12 flex flex-col gap-24 self-stretch">
+        <div className="-mx-6 mt-8 flex flex-col gap-16 md:mt-12 md:gap-24 self-stretch">
           {work.map((category) => (
             <PhoneShowcase key={category.id} title={category.title} bigTitle={category.bigTitle} projects={category.projects} />
           ))}
